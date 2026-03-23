@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цербер - Проверка страницы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #020617 100%);
+            color: #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .logo-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .logo-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f9fafb;
+        }
+
+        /* Spinner */
+        .spinner-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 40px;
+        }
+
+        .spinner {
+            width: 100%;
+            height: 100%;
+            border: 4px solid #1f2937;
+            border-top-color: #22c55e;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .spinner-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border: 4px solid #1f2937;
+            border-bottom-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite reverse;
+        }
+
+        .shield-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #22c55e;
+        }
+
+        /* Text */
+        .title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #f9fafb;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 24px;
+        }
+
+        .url-display {
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid #374151;
+            border-radius: 8px;
+            padding: 12px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            word-break: break-all;
+            font-size: 13px;
+            color: #e5e7eb;
+        }
+
+        /* Steps */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 360px;
+            margin: 24px auto 28px;
+            text-align: left;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #6b7280;
+            transition: all 0.3s ease;
+        }
+
+        .step-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #374151;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+
+        .step.active {
+            color: #e5e7eb;
+        }
+
+        .step.active .step-icon {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.15);
+            animation: pulse-step 1.5s ease-in-out infinite;
+        }
+
+        .step.active .step-icon::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #3b82f6;
+            border-radius: 50%;
+        }
+
+        .step.done {
+            color: #22c55e;
+        }
+
+        .step.done .step-icon {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.15);
+        }
+
+        .step.done .step-icon::after {
+            content: '✓';
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        @keyframes pulse-step {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.3); }
+            50% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+        }
+
+        /* Progress bar */
+        .progress-container {
+            width: 300px;
+            height: 4px;
+            background: #1f2937;
+            border-radius: 2px;
+            margin: 20px auto 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #3b82f6);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Animations */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(34, 197, 94, 0.8);
+            }
+        }
+
+        @keyframes progress {
+            from {
+                width: 0%;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(34, 197, 94, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Light Theme */
+        body.light-theme {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 50%, #f9fafb 100%);
+            color: #1f2937;
+        }
+
+        body.light-theme .logo-title {
+            color: #111827;
+        }
+
+        body.light-theme .spinner {
+            border-color: #e5e7eb;
+            border-top-color: #22c55e;
+        }
+
+        body.light-theme .spinner-inner {
+            border-color: #e5e7eb;
+            border-bottom-color: #3b82f6;
+        }
+
+        body.light-theme .title {
+            color: #111827;
+        }
+
+        body.light-theme .subtitle {
+            color: #4b5563;
+        }
+
+        body.light-theme .url-display {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: #d1d5db;
+            color: #374151;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        body.light-theme .progress-container {
+            background: #e5e7eb;
+        }
+
+        body.light-theme .step {
+            color: #9ca3af;
+        }
+
+        body.light-theme .step.active {
+            color: #1f2937;
+        }
+
+        body.light-theme .step.done {
+            color: #16a34a;
+        }
+
+        body.light-theme .particle {
+            background: rgba(34, 197, 94, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="container">
+        <div class="logo">
+            <div class="logo-indicator"></div>
+            <span class="logo-title">Цербер</span>
+        </div>
+        <div class="spinner-container">
+            <div class="spinner"></div>
+            <div class="spinner-inner"></div>
+            <svg class="shield-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+        </div>
+        <h1 class="title">Проверка безопасности</h1>
+        <p class="subtitle" id="subtitleText">Анализируем страницу перед переходом...</p>
+
+        <div class="steps">
+            <div class="step active" id="step1">
+                <div class="step-icon"></div>
+                <span>Проверка по реестру РКН, фишинг, репутация</span>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-icon"></div>
+                <span>ML-анализ контента</span>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-icon"></div>
+                <span>Переход на страницу</span>
+            </div>
+        </div>
+
+        <div class="url-display" id="targetUrl">Загрузка...</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+    <script src="loading.js"></script>
+</body>
+
+</html>

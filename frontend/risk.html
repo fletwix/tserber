@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Внимание! Опасный контент</title>
+    <link rel="stylesheet" href="style_risk.css">
+</head>
+
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <div class="logo">
+            <div class="logo-indicator"></div>
+            <span class="logo-title">Цербер</span>
+        </div>
+
+        <div class="alert-circle">
+            <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                </path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+        </div>
+
+        <h1>УГРОЗА БЕЗОПАСНОСТИ</h1>
+        <p class="subtitle">Переход на этот ресурс заблокирован системой безопасности</p>
+
+        <div class="info-box">
+            <div class="info-row">
+                <span class="info-label">Статус:</span>
+                <span class="info-value" id="statusValue" style="color: #ef4444;">ЗАПРЕЩЕНО</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Источник блокировки:</span>
+                <span class="info-value" id="blockSource">РКН (Роскомнадзор)</span>
+            </div>
+            <p class="warning-text" id="warningText">
+                Данный ресурс находится в реестре запрещённых сайтов. Содержит материалы, признанные экстремистскими или
+                опасными.
+            </p>
+        </div>
+
+        <div class="actions">
+            <button id="backBtn" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5" />
+                    <path d="M12 19l-7-7 7-7" />
+                </svg>
+                Вернуться в безопасность
+            </button>
+            <button id="proceedBtn" class="btn btn-danger-ghost">
+                Перейти (на свой страх и риск)
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="M12 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="footer">
+            ID проверки: <span id="checkId">Loading...</span> | Система защиты "Цербер"
+        </div>
+    </div>
+    <script src="risk.js"></script>
+    <script>
+        // Generate random check ID
+        document.getElementById('checkId').textContent = Math.random().toString(36).substr(2, 9).toUpperCase();
+
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            p.style.opacity = Math.random();
+            particlesContainer.appendChild(p);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+{
+    "manifest_version": 3,
+    "name": "Цербер",
+    "version": "1.0.0",
+    "description": "Защита и мониторинг веб-страниц",
+    "action": {
+        "default_popup": "frontend/popup.html",
+        "default_title": "Цербер",
+        "default_icon": {
+            "16": "frontend/icons/icon-16.png",
+            "48": "frontend/icons/icon-48.png",
+            "128": "frontend/icons/icon-128.png"
+        }
+    },
+    "icons": {
+        "16": "frontend/icons/icon-16.png",
+        "48": "frontend/icons/icon-48.png",
+        "128": "frontend/icons/icon-128.png"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "permissions": [
+        "activeTab",
+        "tabs",
+        "scripting",
+        "storage",
+        "webNavigation"
+    ],
+    "host_permissions": [
+        "http://localhost:8000/*",
+        "<all_urls>"
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "frontend/loading.html"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+Telegram Bot Integration Logic:
+
+1. User starts bot -> Creates Organization -> Gets Invite Code.
+2. User opens Extension -> Enters Invite Code -> Links Extension to Org in DB.
+3. Extension detects threat (RKN/Phishing) -> Sends Report to Backend.
+4. Backend identifies Org Owner -> Sends Telegram Message via Bot.
